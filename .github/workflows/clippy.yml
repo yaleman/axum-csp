@@ -10,10 +10,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   clippy:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     steps:
       - name: Restore our cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/bin/
@@ -22,16 +22,11 @@ jobs:
             ~/.cargo/git/db/
             target/
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Install Rust
-        uses: actions-rs/toolchain@v1
+      - name: Install rust stable
+        uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
-          toolchain: stable
-          override: true
-          default: true
+          components: clippy
       - name: "Run clippy"
-        uses: actions-rs/cargo@v1
-        with:
-          command: clippy
-
+        run: cargo clippy
