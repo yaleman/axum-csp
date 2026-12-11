@@ -1,0 +1,51 @@
+[tools]
+"pypi:codespell" = "latest"
+semgrep = "latest"
+
+[tasks.semgrep]
+run = """semgrep \
+		--config auto \
+		--junit-xml \
+		--output results.xml \
+		--exclude-rule "yaml.github-actions.security.third-party-action-not-pinned-to-commit-sha.third-party-action-not-pinned-to-commit-sha" \
+		--exclude-rule "python.django.security.django-no-csrf-token.django-no-csrf-token"
+        """
+
+[tasks.semgrep-ci]
+run = """semgrep ci \
+		--config auto \
+		--junit-xml \
+		--output results.xml \
+		--exclude-rule "yaml.github-actions.security.third-party-action-not-pinned-to-commit-sha.third-party-action-not-pinned-to-commit-sha" \
+		--exclude-rule "python.django.security.django-no-csrf-token.django-no-csrf-token"
+        """
+
+[tasks.codespell]
+run = """codespell -c \
+	-L crate,unexpect,Pres,pres,ACI,aci,te,ue,mut \
+	--skip='./tarpaulin-report.html,./target,./axum-csp-examples/target,./.git,./static_files,./docs/book/*.js,./docs/*.js,./docs/book/FontAwesome/fonts/fontawesome-webfont.svg'
+    """
+
+
+[tasks.clippy]
+run = """cargo clippy --quiet --all-targets --all-features"""
+
+
+[tasks.build]
+run = [
+    """cargo build --quiet --all-features --all-targets""",
+    """cargo build --release --quiet --all-features --all-targets""",
+]
+
+
+[tasks.test]
+run = [
+    """cargo test --quiet --all-features --all-targets""",
+    """cargo test --release --quiet --all-features --all-targets""",
+]
+
+[tasks.docs]
+run = """cargo doc --document-private-items --no-deps --quiet"""
+
+[tasks.check]
+depends = ["semgrep", "codespell", "clippy", "docs", "test", "build"]
