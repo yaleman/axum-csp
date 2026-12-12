@@ -8,6 +8,9 @@ jobs:
   semgrep:
     name: "Run Semgrep"
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write # Publish the JUnit report as a GitHub check.
     container:
       # A Docker image with Semgrep installed. Do not change this.
       image: returntocorp/semgrep
@@ -18,6 +21,8 @@ jobs:
     steps:
       # Fetch project source with GitHub Actions Checkout.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5
       - name: Run semgrep
         run: mise run semgrep-ci
