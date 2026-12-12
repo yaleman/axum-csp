@@ -2,6 +2,7 @@
 "pypi:codespell" = "latest"
 semgrep = "latest"
 shellcheck = "latest"
+uv = "latest"
 
 [tasks.semgrep]
 run = """semgrep \
